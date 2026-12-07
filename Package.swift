@@ -1,5 +1,5 @@
 // swift-tools-version: 5.9
-// MediaNetRenderer — version 1.1.1
+// MediaNetRenderer — version 1.1.2
 //
 // RENDERER-ONLY distribution manifest (repo split, >= 0.5.0):
 //   - MediaNetAdSDK wrapper releases: https://github.com/media-net/MediaNetAdSDK-dist
@@ -53,18 +53,18 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "MediaNetRendererCore",
-            url: "https://github.com/media-net/ios-packages/releases/download/v1.1.1/MediaNetRendererCore.xcframework.zip",
-            checksum: "72bf3d02f03126d41460046e6869aed389006568eae5ca424f77c45f86556c3f"
+            url: "https://github.com/media-net/ios-packages/releases/download/v1.1.2/MediaNetRendererCore.xcframework.zip",
+            checksum: "d8b81d0e237e369a9702d1c60cdcbe61a9b0a346bef605a25856955996f67998"
         ),
         .binaryTarget(
             name: "MediaNetRendererPrebid",
-            url: "https://github.com/media-net/ios-packages/releases/download/v1.1.1/MediaNetRendererPrebid.xcframework.zip",
-            checksum: "5a567e85825e94cae7724ad306eb0da6f56934d2789b259e9affc6c334436d71"
+            url: "https://github.com/media-net/ios-packages/releases/download/v1.1.2/MediaNetRendererPrebid.xcframework.zip",
+            checksum: "57ae8da9b6ea0b3b50bca8113638681aa830a33ca36c09c5223e6e41ef565ba8"
         ),
         .binaryTarget(
             name: "MediaNetRendererAdSDK",
-            url: "https://github.com/media-net/ios-packages/releases/download/v1.1.1/MediaNetRendererAdSDK.xcframework.zip",
-            checksum: "e1ed74592c75613656aa07dd3d71968d7bc4baac1938f2828fcf816d60e69fce"
+            url: "https://github.com/media-net/ios-packages/releases/download/v1.1.2/MediaNetRendererAdSDK.xcframework.zip",
+            checksum: "e9e54cf33e4ff323818bbb69075d34ace212cf24a0099cc106c500d16089801c"
         ),
         // Carries the OMSDK_Medianet package edge (dynamic OMID, embedded once).
         .target(
