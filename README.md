@@ -40,6 +40,18 @@ pod 'MediaNetRendererCore',   :podspec => 'https://raw.githubusercontent.com/med
 # MediaNetAdSDK-dist release tag):
 pod 'MediaNetRendererAdSDK',  :podspec => 'https://raw.githubusercontent.com/media-net/ios-packages/vX.Y.Z/MediaNetRendererAdSDK.podspec'
 pod 'MediaNetRendererCore',   :podspec => 'https://raw.githubusercontent.com/media-net/ios-packages/vX.Y.Z/MediaNetRendererCore.podspec'
+
+# Xcode 27 rejects deployment targets below iOS 15. Some of these pods declare
+# an older minimum, so raise them or the Pods project fails to build.
+post_install do |installer|
+  installer.pods_project.targets.each do |target|
+    target.build_configurations.each do |config|
+      if config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'].to_f < 15.0
+        config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'
+      end
+    end
+  end
+end
 ```
 
 The CocoaPods trunk has been read-only since 2026-12-02, so new releases are
@@ -48,6 +60,9 @@ for Prebid and the umbrella. CocoaPods follows `:podspec` only for pods named in
 the Podfile, so list every Media.net pod the app uses, Core included: a pod left
 out is looked up on trunk and fails to resolve. PrebidMobile, `OMSDK_Medianet`
 and Google Mobile Ads still come from trunk.
+
+CocoaPods allows only one `post_install` block. If your Podfile already has
+one, move the loop above into it.
 
 ## ⚠️ Migration — MediaNetAdSDK SPM consumers
 
