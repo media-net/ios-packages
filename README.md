@@ -28,14 +28,41 @@ From `0.5.0` the manifest transitively pulls, automatically:
 
 ## Install (CocoaPods)
 
+Install from the podspecs on the release tag. Replace `X.Y.Z` with the release.
+
 ```ruby
-pod 'MediaNetRenderer', '~> 0.5.0'            # umbrella (Core + Prebid)
-# or the AdSDK flavor:
-pod 'MediaNetRendererAdSDK', '~> 0.5.0'
+# Umbrella (Core + Prebid)
+pod 'MediaNetRenderer',       :podspec => 'https://raw.githubusercontent.com/media-net/ios-packages/vX.Y.Z/MediaNetRenderer.podspec'
+pod 'MediaNetRendererPrebid', :podspec => 'https://raw.githubusercontent.com/media-net/ios-packages/vX.Y.Z/MediaNetRendererPrebid.podspec'
+pod 'MediaNetRendererCore',   :podspec => 'https://raw.githubusercontent.com/media-net/ios-packages/vX.Y.Z/MediaNetRendererCore.podspec'
+
+# or the AdSDK flavor (also add MediaNetAdSDK and MNPrebidMobile from their
+# MediaNetAdSDK-dist release tag):
+pod 'MediaNetRendererAdSDK',  :podspec => 'https://raw.githubusercontent.com/media-net/ios-packages/vX.Y.Z/MediaNetRendererAdSDK.podspec'
+pod 'MediaNetRendererCore',   :podspec => 'https://raw.githubusercontent.com/media-net/ios-packages/vX.Y.Z/MediaNetRendererCore.podspec'
+
+# Xcode 27 rejects deployment targets below iOS 15. Some of these pods declare
+# an older minimum, so raise them or the Pods project fails to build.
+post_install do |installer|
+  installer.pods_project.targets.each do |target|
+    target.build_configurations.each do |config|
+      if config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'].to_f < 15.0
+        config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'
+      end
+    end
+  end
+end
 ```
 
-Pods resolve by name from CocoaPods trunk — the repo split does not affect
-Podfiles beyond version bumps.
+The CocoaPods trunk has been read-only since 2026-12-02, so new releases are
+not on it: the last versions there are `1.1.1` for Core and AdSDK and `1.0.4`
+for Prebid and the umbrella. CocoaPods follows `:podspec` only for pods named in
+the Podfile, so list every Media.net pod the app uses, Core included: a pod left
+out is looked up on trunk and fails to resolve. PrebidMobile, `OMSDK_Medianet`
+and Google Mobile Ads still come from trunk.
+
+CocoaPods allows only one `post_install` block. If your Podfile already has
+one, move the loop above into it.
 
 ## ⚠️ Migration — MediaNetAdSDK SPM consumers
 
